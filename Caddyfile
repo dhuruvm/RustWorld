@@ -1,0 +1,7 @@
+rustworld.duckdns.org {
+	encode zstd gzip
+
+	reverse_proxy https://rusttworld.vercel.app {
+		header_up Host rusttworld.vercel.app
+	}
+}

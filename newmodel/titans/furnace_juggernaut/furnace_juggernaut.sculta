@@ -1,0 +1,57 @@
+smooth(38)
+
+# TITAN 01: FURNACE JUGGERNAUT (Rust Exchange — 18m Siege Colossus)
+# Facing +Y in Sculta (-Z in glTF). Base at Z=0.
+
+_pelvis = box(5.4, 3.2, 1.8, z0=5.2) | bevel(all, 0.35, segs=1)
+_waist = cyl(1.9, 1.6, segs=10, z0=6.6)
+_chest = loft([
+  (7.6, [(-2.0,-1.4),(2.0,-1.4),(2.4,0.0),(1.8,1.5),(-1.8,1.5),(-2.4,0.0)]),
+  (10.2, [(-3.3,-1.8),(3.3,-1.8),(3.8,0.2),(3.0,2.1),(-3.0,2.1),(-3.8,0.2)]),
+  (12.8, [(-3.8,-1.9),(3.8,-1.9),(4.3,0.3),(3.1,2.2),(-3.1,2.2),(-4.3,0.3)]),
+  (13.8, [(-2.5,-1.5),(2.5,-1.5),(2.8,0.1),(2.0,1.6),(-2.0,1.6),(-2.8,0.1)])
+], segs=14)
+
+_cavity = box(2.8, 2.5, 2.8, at=(0, 1.45, 10.3))
+_ribs = box(0.36, 0.42, 3.0, at=[(-1.05, 2.02, 10.3), (1.05, 2.02, 10.3)]) | bevel(all, 0.08, segs=1)
+
+_pauldron_L = box(2.6, 3.0, 2.4) | bevel(all, 0.35, segs=1) | rot(0, -14, 0) | move(-3.65, 0.1, 12.2)
+_pauldron_R = box(2.6, 3.0, 2.4) | bevel(all, 0.35, segs=1) | rot(0, 14, 0) | move(3.65, 0.1, 12.2)
+_stack_raw = cyl(0.46, 3.0, segs=10) | add(cyl(0.60, 0.38, segs=10, at=(0, 0, 1.45)))
+_stack_L = _stack_raw | rot(14, -10, 0) | move(-2.0, -1.5, 14.5)
+_stack_R = _stack_raw | rot(14, 10, 0) | move(2.0, -1.5, 14.5)
+
+torso = (_pelvis | add(_waist) | add(_chest) | cut(_cavity) | add(_ribs) | add(_pauldron_L) | add(_pauldron_R) | add(_stack_L) | add(_stack_R))
+  | unwrap(angle=45, margin=0.02)
+  | mat("titan_iron", color=(0.35, 0.21, 0.18), metallic=0.45, roughness=0.78)
+
+core = icosphere(1.38, subdiv=1) | scale(1.04, 0.86, 1.16) | move(0, 1.05, 10.3)
+  | unwrap(angle=45, margin=0.02)
+  | mat("titan_core", color=(1.0, 0.42, 0.16), emissive=(1.0, 0.38, 0.12), metallic=0.1, roughness=0.35)
+
+_neck = cyl(1.25, 1.2, segs=10, z0=13.3, at=(0, 0.2, 13.9))
+_skull = box(2.8, 2.7, 2.6, at=(0, 0.4, 14.9)) | bevel(all, 0.35, segs=1)
+_visor_cut = box(2.2, 1.2, 0.58, at=(0, 1.55, 14.9))
+_crest = box(1.6, 2.2, 0.7, at=(0, 0.3, 16.2)) | bevel(all, 0.18, segs=1)
+_horn_L = cone(0.30, 0.06, 2.1, segs=8) | rot(-8, -20, 0) | move(-1.05, 0.2, 16.7)
+_horn_R = cone(0.30, 0.06, 2.1, segs=8) | rot(-8, 20, 0) | move(1.05, 0.2, 16.7)
+
+head = (_neck | add(_skull) | cut(_visor_cut) | add(_crest) | add(_horn_L) | add(_horn_R))
+  | unwrap(angle=45, margin=0.02)
+  | mat("titan_iron", color=(0.35, 0.21, 0.18), metallic=0.45, roughness=0.78)
+  | pivot((0, 0.3, 13.6))
+
+eye = box(1.30, 0.58, 0.44, at=(0, 1.48, 14.9)) | bevel(all, 0.10, segs=1)
+  | unwrap(angle=45, margin=0.02)
+  | mat("titan_eye", color=(1.0, 0.44, 0.18), emissive=(1.0, 0.40, 0.14), metallic=0.0, roughness=0.22)
+  | pivot((0, 0.3, 13.6))
+
+def t_arm(ax, sgn) = (sphere(1.25, segs=10, rings=6, at=(0, 0.1, 11.5)) | add(cone(1.15, 0.95, 4.0, segs=8) | rot(-6, sgn * 5, 0) | move(sgn * 0.2, 0.2, 9.3)) | add(cyl(0.95, 1.4, segs=10, axis=x) | move(sgn * 0.35, 0.42, 7.2)) | add(box(1.95, 2.1, 3.8) | bevel(all, 0.28, segs=1) | rot(-10, 0, 0) | move(sgn * 0.35, 0.80, 5.2)) | add(cone(0.38, 0.08, 1.35, segs=6, at=(sgn * 0.35 - 0.55, 1.05, 2.95))) | add(cone(0.38, 0.08, 1.45, segs=6, at=(sgn * 0.35, 1.15, 2.90))) | add(cone(0.38, 0.08, 1.35, segs=6, at=(sgn * 0.35 + 0.55, 1.05, 2.95))) | move(ax, 0, 0))
+
+armL = t_arm(-4.1, -1) | unwrap(angle=45, margin=0.02) | mat("titan_iron", color=(0.35, 0.21, 0.18), metallic=0.45, roughness=0.78) | pivot((-4.1, 0.1, 11.5))
+armR = t_arm(4.1, 1)   | unwrap(angle=45, margin=0.02) | mat("titan_iron", color=(0.35, 0.21, 0.18), metallic=0.45, roughness=0.78) | pivot((4.1, 0.1, 11.5))
+
+def t_leg(lx) = (sphere(1.25, segs=10, rings=6, at=(0, 0, 5.6)) | add(cone(1.35, 1.15, 2.6, segs=8, at=(0, 0, 4.2))) | add(box(2.3, 2.4, 1.4) | bevel(all, 0.25, segs=1) | move(0, 0.35, 2.9)) | add(cone(1.25, 1.45, 2.4, segs=8, at=(0, 0, 1.6))) | add(box(2.5, 3.6, 0.95) | bevel(all, 0.22, segs=1) | move(0, 0.65, 0.475)) | move(lx, 0, 0))
+
+legL = t_leg(-1.95) | unwrap(angle=45, margin=0.02) | mat("titan_iron", color=(0.35, 0.21, 0.18), metallic=0.45, roughness=0.78) | pivot((-1.95, 0, 5.6))
+legR = t_leg(1.95)  | unwrap(angle=45, margin=0.02) | mat("titan_iron", color=(0.35, 0.21, 0.18), metallic=0.45, roughness=0.78) | pivot((1.95, 0, 5.6))

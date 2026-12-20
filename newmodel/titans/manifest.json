@@ -1,0 +1,72 @@
+{
+  "titans": [
+    {
+      "id": "furnace_juggernaut",
+      "biome": "RUST EXCHANGE",
+      "glb": "furnace_juggernaut/furnace_juggernaut.glb",
+      "sculta": "furnace_juggernaut/furnace_juggernaut.sculta",
+      "albedo": "furnace_juggernaut/furnace_juggernaut_albedo.png",
+      "emissive": "furnace_juggernaut/furnace_juggernaut_emissive.png",
+      "render": "furnace_juggernaut/furnace_juggernaut_render.png",
+      "bones": 9,
+      "animations": [
+        "Idle",
+        "Walk",
+        "Attack",
+        "Hit",
+        "Destroy"
+      ]
+    },
+    {
+      "id": "relay_warden",
+      "biome": "WHITE RELAY",
+      "glb": "relay_warden/relay_warden.glb",
+      "sculta": "relay_warden/relay_warden.sculta",
+      "albedo": "relay_warden/relay_warden_albedo.png",
+      "emissive": "relay_warden/relay_warden_emissive.png",
+      "render": "relay_warden/relay_warden_render.png",
+      "bones": 8,
+      "animations": [
+        "Idle",
+        "Walk",
+        "Attack",
+        "Hit",
+        "Destroy"
+      ]
+    },
+    {
+      "id": "ash_sawblade",
+      "biome": "ASH DISTRICT",
+      "glb": "ash_sawblade/ash_sawblade.glb",
+      "sculta": "ash_sawblade/ash_sawblade.sculta",
+      "albedo": "ash_sawblade/ash_sawblade_albedo.png",
+      "emissive": "ash_sawblade/ash_sawblade_emissive.png",
+      "render": "ash_sawblade/ash_sawblade_render.png",
+      "bones": 9,
+      "animations": [
+        "Idle",
+        "Walk",
+        "Attack",
+        "Hit",
+        "Destroy"
+      ]
+    },
+    {
+      "id": "void_obelisk",
+      "biome": "TAPE UNDERCITY",
+      "glb": "void_obelisk/void_obelisk.glb",
+      "sculta": "void_obelisk/void_obelisk.sculta",
+      "albedo": "void_obelisk/void_obelisk_albedo.png",
+      "emissive": "void_obelisk/void_obelisk_emissive.png",
+      "render": "void_obelisk/void_obelisk_render.png",
+      "bones": 9,
+      "animations": [
+        "Idle",
+        "Walk",
+        "Attack",
+        "Hit",
+        "Destroy"
+      ]
+    }
+  ]
+}

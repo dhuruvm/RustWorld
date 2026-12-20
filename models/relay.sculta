@@ -1,0 +1,13 @@
+base = box(0.72, 0.72, 0.12, z0=0)
+  | bevel(vertical, 0.035, segs=1)
+  | mat("relay_iron", color=(0.12, 0.14, 0.13), metallic=0.48, roughness=0.78)
+
+mast = cyl(0.065, 0.64, axis=z, z0=0.12, segs=8)
+  | mat("relay_iron", color=(0.12, 0.14, 0.13), metallic=0.48, roughness=0.78)
+
+lens = cyl(0.22, 0.18, axis=z, z0=0.76, segs=8)
+  | cut(cyl(0.12, 0.20, axis=z, z0=0.75, segs=8))
+  | mat("relay_lens", color=(0.82, 0.10, 0.055), metallic=0.12, roughness=0.38)
+
+cap = box(0.34, 0.28, 0.14, z0=0.96)
+  | mat("relay_cap", color=(0.24, 0.07, 0.055), metallic=0.3, roughness=0.72)
